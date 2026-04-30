@@ -53,6 +53,9 @@ const DEFAULT_DATA_DIR = path.join(
   ".claude-max-proxy"
 );
 
+/**
+ * UsageTracker handles persisting and summarizing token usage data
+ */
 export class UsageTracker {
   private records: RequestRecord[] = [];
   private dataDir: string;
@@ -65,6 +68,9 @@ export class UsageTracker {
     this.startedAt = Date.now();
   }
 
+  /**
+   * Load usage data from disk
+   */
   async load(): Promise<void> {
     if (this.loaded) return;
 
@@ -197,11 +203,17 @@ export class UsageTracker {
     await this.save();
   }
 
+  /**
+   * Debounce saving to disk to avoid excessive writes
+   */
   private debouncedSave(): void {
     if (this.saveDebounce) clearTimeout(this.saveDebounce);
     this.saveDebounce = setTimeout(() => this.save(), 5000);
   }
 
+  /**
+   * Save usage data to disk
+   */
   private async save(): Promise<void> {
     try {
       await fs.mkdir(this.dataDir, { recursive: true });
