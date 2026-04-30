@@ -239,7 +239,7 @@ export async function verifyClaude(): Promise<{ ok: boolean; error?: string; ver
       } else {
         resolve({
           ok: false,
-          error: "Claude CLI returned non-zero exit code",
+          error: `Claude CLI returned non-zero exit code (${code})`,
         });
       }
     });
