@@ -48,7 +48,7 @@ function createApp(): Express {
   });
 
   // Handle OPTIONS preflight
-  app.options("*", (_req: Request, res: Response) => {
+  app.options("*", (_req: Request, res: Response): void => {
     res.sendStatus(200);
   });
 
@@ -63,7 +63,7 @@ function createApp(): Express {
   app.get("/v1/usage/recent", handleUsageRecent);
 
   // 404 handler
-  app.use((_req: Request, res: Response) => {
+  app.use((_req: Request, res: Response): void => {
     res.status(404).json({
       error: {
         message: "Not found",
@@ -74,7 +74,7 @@ function createApp(): Express {
   });
 
   // Error handler
-  app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  app.use((err: Error, _req: Request, res: Response, _next: NextFunction): void => {
     console.error("[Server Error]:", err.message);
     res.status(500).json({
       error: {
