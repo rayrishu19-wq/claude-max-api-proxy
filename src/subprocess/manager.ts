@@ -132,15 +132,16 @@ export class ClaudeSubprocess extends EventEmitter {
    */
   private buildArgs(options: SubprocessOptions): string[] {
     const args = [
-      "--print", // Non-interactive mode
-      "--output-format",
-      "stream-json", // JSON streaming output
-      "--verbose", // Required for stream-json
-      "--include-partial-messages", // Enable streaming chunks
-      "--model",
-      options.model, // Model alias (opus/sonnet/haiku)
-      "--no-session-persistence",
-      "--dangerously-skip-permissions", // Don't save sessions
+      // Output configuration
+      "--print",                     // Non-interactive mode
+      "--output-format", "stream-json", // JSON streaming output
+      "--verbose",                   // Required for stream-json
+      "--include-partial-messages",  // Enable streaming chunks
+      
+      // Model and session configuration
+      "--model", options.model,      // Model alias (opus/sonnet/haiku)
+      "--no-session-persistence",    // Don't save sessions
+      "--dangerously-skip-permissions", // Skip permission prompts
     ];
 
     if (options.systemPrompt) {
