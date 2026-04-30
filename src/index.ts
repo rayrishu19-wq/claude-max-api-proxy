@@ -8,6 +8,23 @@
 import { startServer, stopServer, getServer } from "./server/index.js";
 import { verifyClaude, verifyAuth } from "./subprocess/manager.js";
 
+interface PluginApi {
+  registerProvider: (config: any) => void;
+  on: (event: string, callback: () => void) => void;
+  registerCli?: (callback: (cli: any) => void) => void;
+}
+
+interface AuthContext {
+  prompter: {
+    progress: (msg: string) => { 
+      message: (m: string) => void; 
+      stop: (m: string) => void 
+    };
+    note: (msg: string, title?: string) => Promise<void>;
+    text: (options: any) => Promise<string>;
+  };
+}
+
 // Provider constants
 const PROVIDER_ID = "claude-code-cli";
 const PROVIDER_LABEL = "Claude Code CLI";
@@ -73,7 +90,7 @@ const claudeCodeCliPlugin = {
     "Use Claude Max subscription via Claude Code CLI (bypasses OAuth restrictions)",
   configSchema: emptyPluginConfigSchema(),
 
-  register(api: any) {
+  register(api: PluginApi) {
     let serverPort = DEFAULT_PORT;
 
     // Register the provider
@@ -91,7 +108,7 @@ const claudeCodeCliPlugin = {
           hint: "Uses your existing Claude Code CLI authentication (from Claude Max)",
           kind: "custom",
 
-          run: async (ctx: any) => {
+          run: async (ctx: AuthContext) => {
             const spin = ctx.prompter.progress("Checking Claude CLI...");
 
             try {
